@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vekariya Meghani | Data Analytics & Data Science</title>
+<meta name="description" content="Vekariya Meghani - Data Analytics and Data Science Portfolio, trained at TOPS Technologies Rajkot.">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,sans-serif;color:#222;background:#f8faff;overflow-x:hidden}
+section{padding:90px 0}
+.section-title{font-size:38px;font-weight:800;margin-bottom:15px}
+.section-title span,.brand-accent{color:#635bff}
+.section-subtitle{color:#777;max-width:700px;margin:auto}
+.navbar{background:rgba(255,255,255,.96);box-shadow:0 5px 25px rgba(0,0,0,.06);padding:16px 0}
+.navbar-brand{font-size:25px;font-weight:800;color:#635bff!important}
+.navbar-brand span{color:#222}
+.navbar-nav .nav-link{color:#333;font-weight:500;margin:0 8px;transition:.3s}
+.navbar-nav .nav-link:hover{color:#635bff}
+.nav-btn,.btn-main{background:#635bff;color:#fff!important;border-radius:30px;border:none;font-weight:600}
+.nav-btn{padding:9px 20px!important}
+.btn-main{padding:13px 28px;transition:.3s}
+.btn-main:hover{background:#4b44d6;transform:translateY(-3px)}
+.btn-outline{border:2px solid #635bff;color:#635bff;border-radius:30px;padding:11px 28px;font-weight:600;margin-left:10px}
+.btn-outline:hover{background:#635bff;color:#fff}
+
+#home{min-height:100vh;display:flex;align-items:center;padding-top:130px;background:radial-gradient(circle at 10% 20%,rgba(99,91,255,.15),transparent 30%),radial-gradient(circle at 90% 80%,rgba(0,198,255,.15),transparent 30%),#f8faff}
+.hero-content h5{color:#635bff;font-weight:600;letter-spacing:1px}
+.hero-content h1{font-size:58px;font-weight:800;line-height:1.15}
+.hero-content h1 span{color:#635bff}
+.hero-content p{color:#666;font-size:17px;line-height:1.8;max-width:650px}
+.hero-buttons{margin-top:30px}
+.profile-container{position:relative;display:flex;justify-content:center;align-items:center}
+.profile-circle{width:390px;height:390px;border-radius:50%;background:linear-gradient(135deg,#635bff,#00c6ff);display:flex;align-items:center;justify-content:center;box-shadow:0 30px 70px rgba(99,91,255,.25);animation:floating 4s ease-in-out infinite}
+.profile-image{width:350px;height:350px;border-radius:50%;object-fit:cover;object-position:center top;background:#fff;border:8px solid #fff}
+@keyframes floating{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.floating-card{position:absolute;background:#fff;padding:15px 20px;border-radius:15px;box-shadow:0 15px 35px rgba(0,0,0,.1);font-size:14px;font-weight:600;z-index:2}
+.card-one{left:0;top:15%}.card-two{right:0;bottom:15%}
+
+.about-card,.skill-box,.service-card,.tool-card,.project-card,.timeline-content{background:#fff;box-shadow:0 15px 45px rgba(0,0,0,.06)}
+.about-card{padding:35px;border-radius:20px;height:100%}
+.about-icon{width:65px;height:65px;background:rgba(99,91,255,.1);color:#635bff;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:28px;margin-bottom:20px}
+.about-photo{width:100%;height:360px;object-fit:cover;object-position:center top;border-radius:20px;box-shadow:0 15px 45px rgba(0,0,0,.08)}
+
+.stats{background:linear-gradient(135deg,#635bff,#473fe0);color:#fff}
+.stat-box{text-align:center}.stat-box i{font-size:35px}.stat-box h2{font-size:40px;font-weight:800}.stat-box p{margin:0;opacity:.85}
+
+.skill-box{padding:30px;border-radius:20px;height:100%}
+.skill-item{margin-bottom:25px}.skill-header{display:flex;justify-content:space-between;margin-bottom:8px;font-weight:600}
+.progress{height:9px;border-radius:20px;background:#eee}.progress-bar{background:linear-gradient(90deg,#635bff,#00c6ff);border-radius:20px}
+
+.service-card{padding:35px 30px;border-radius:20px;height:100%;transition:.4s;position:relative;overflow:hidden}
+.service-card:hover{transform:translateY(-10px);box-shadow:0 25px 60px rgba(99,91,255,.15)}
+.service-icon{width:70px;height:70px;background:linear-gradient(135deg,#635bff,#00c6ff);color:#fff;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:30px;margin-bottom:25px}
+.service-card h4{font-weight:700}.service-card p{color:#777;line-height:1.8}
+
+.tool-card{padding:25px 15px;border-radius:15px;text-align:center;transition:.3s}
+.tool-card:hover{transform:translateY(-7px)}.tool-card i{font-size:40px;color:#635bff;margin-bottom:10px}.tool-card h6{font-weight:600;margin:0}
+
+.project-card{border-radius:20px;overflow:hidden;height:100%;transition:.4s}
+.project-card:hover{transform:translateY(-10px)}
+.project-image{height:220px;position:relative;overflow:hidden;background:#eef}
+.project-image img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:.5s}
+.project-card:hover .project-image img{transform:scale(1.06)}
+.project-overlay{position:absolute;inset:0;background:linear-gradient(transparent,rgba(23,20,70,.75));display:flex;align-items:flex-end;padding:20px;color:#fff;font-weight:700}
+.project-content{padding:25px}.project-content h4{font-weight:700}.project-content p{color:#777;line-height:1.7}
+.tag{display:inline-block;background:rgba(99,91,255,.1);color:#635bff;padding:5px 12px;border-radius:20px;font-size:12px;margin:3px}
+
+.timeline{position:relative;max-width:900px;margin:auto}
+.timeline:before{content:"";position:absolute;width:3px;background:#635bff;top:0;bottom:0;left:50%;transform:translateX(-50%)}
+.timeline-item{width:50%;padding:20px 40px;position:relative}
+.timeline-item:nth-child(odd){left:0;text-align:right}.timeline-item:nth-child(even){left:50%}
+.timeline-content{padding:25px;border-radius:15px}.timeline-content h5{color:#635bff;font-weight:700}
+.timeline-dot{position:absolute;width:18px;height:18px;border-radius:50%;background:#635bff;top:35px;right:-9px}
+.timeline-item:nth-child(even) .timeline-dot{left:-9px}
+
+.contact-box{background:linear-gradient(135deg,#635bff,#473fe0);border-radius:30px;padding:60px;color:#fff}
+.contact-box h2{font-weight:800;font-size:40px}.contact-item{display:flex;align-items:center;margin-bottom:20px}
+.contact-item i{width:45px;height:45px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;margin-right:15px}
+.contact-form{background:#fff;padding:30px;border-radius:20px;color:#222}
+.form-control{border:1px solid #eee;padding:13px;border-radius:10px}.form-control:focus{border-color:#635bff;box-shadow:none}
+
+footer{background:#101026;color:#fff;padding:50px 0 20px}
+.footer-logo{font-size:25px;font-weight:800}.social-icons a{width:40px;height:40px;border-radius:50%;display:inline-flex;justify-content:center;align-items:center;background:rgba(255,255,255,.08);color:#fff;margin-right:7px;text-decoration:none;transition:.3s}
+.social-icons a:hover{background:#635bff;transform:translateY(-4px)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:20px;text-align:center;color:#aaa}
+.back-top{position:fixed;bottom:25px;right:25px;width:45px;height:45px;border-radius:50%;background:#635bff;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;z-index:999}
+
+@media(max-width:991px){
+.hero-content h1{font-size:45px}.profile-circle{width:320px;height:320px;margin-top:50px}.profile-image{width:285px;height:285px}
+.timeline:before{left:20px}.timeline-item,.timeline-item:nth-child(even){width:100%;left:0;text-align:left;padding-left:55px}.timeline-dot,.timeline-item:nth-child(even) .timeline-dot{left:11px}
+}
+@media(max-width:767px){
+section{padding:65px 0}.section-title{font-size:30px}.hero-content h1{font-size:38px}.hero-content p{font-size:15px}
+.profile-circle{width:270px;height:270px}.profile-image{width:240px;height:240px}.floating-card{display:none}
+.contact-box{padding:30px 20px}.contact-box h2{font-size:30px}.btn-outline{margin-left:0;margin-top:10px}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-light fixed-top">
+<div class="container">
+<a class="navbar-brand" href="#home">Vekariya <span>Meghani</span></a>
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbarNav">
+<ul class="navbar-nav ms-auto align-items-lg-center">
+<li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+<li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+<li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+<li class="nav-item"><a class="nav-link" href="#training">Training</a></li>
+<li class="nav-item"><a class="nav-link nav-btn" href="#contact">Contact Me</a></li>
+</ul>
+</div>
+</div>
+</nav>
+
+<section id="home">
+<div class="container">
+<div class="row align-items-center">
+<div class="col-lg-7" data-aos="fade-right">
+<div class="hero-content">
+<h5><i class="bi bi-bar-chart-fill"></i> DATA ANALYTICS & DATA SCIENCE</h5>
+<h1 class="mt-3">Hi, I'm <span>Vekariya Meghani</span></h1>
+<p class="mt-4">A passionate Data Analytics & Data Science learner who loves transforming raw data into meaningful insights, interactive visualizations and data-driven solutions.</p>
+<p><strong>Trained at TOPS Technologies, Rajkot</strong></p>
+<div class="hero-buttons">
+<a href="#projects" class="btn btn-main">View My Projects <i class="bi bi-arrow-right"></i></a>
+<a href="#contact" class="btn btn-outline">Let's Connect</a>
+</div>
+</div>
+</div>
+
+<div class="col-lg-5" data-aos="fade-left">
+<div class="profile-container">
+<div class="floating-card card-one"><i class="bi bi-bar-chart-fill text-primary"></i> Data Analytics</div>
+<div class="profile-circle">
+<img class="profile-image" src="https://t3.ftcdn.net/jpg/06/17/13/26/360_F_617132669_YptvM7fIuczaUbYYpMe3VTLimwZwzlWf.jpg" alt="Vekariya Meghani profile illustration">
+</div>
+<div class="floating-card card-two"><i class="bi bi-cpu-fill text-primary"></i> Data Science</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="container">
+<div class="text-center mb-5" data-aos="fade-up">
+<h2 class="section-title">About <span>Me</span></h2>
+<p class="section-subtitle">Turning data into insights, insights into decisions, and decisions into meaningful results.</p>
+</div>
+
+<div class="row g-4 align-items-center">
+<div class="col-lg-5" data-aos="fade-right">
+<img class="about-photo" src="https://t3.ftcdn.net/jpg/06/17/13/26/360_F_617132669_YptvM7fIuczaUbYYpMe3VTLimwZwzlWf.jpg" alt="Vekariya Meghani data professional illustration">
+</div>
+<div class="col-lg-7">
+<div class="row g-4">
+<div class="col-md-6" data-aos="fade-up">
+<div class="about-card"><div class="about-icon"><i class="bi bi-database"></i></div><h4>Data Analytics</h4><p>I enjoy analyzing datasets to discover patterns, trends and valuable business insights.</p></div>
+</div>
+<div class="col-md-6" data-aos="fade-up" data-aos-delay="100">
+<div class="about-card"><div class="about-icon"><i class="bi bi-graph-up-arrow"></i></div><h4>Data Visualization</h4><p>I create meaningful charts, dashboards and visual reports that make complex data easy to understand.</p></div>
+</div>
+<div class="col-md-6" data-aos="fade-up" data-aos-delay="150">
+<div class="about-card"><div class="about-icon"><i class="bi bi-cpu"></i></div><h4>Data Science</h4><p>I am developing skills in Python, statistics, machine learning and predictive analytics.</p></div>
+</div>
+<div class="col-md-6" data-aos="fade-up" data-aos-delay="200">
+<div class="about-card"><div class="about-icon"><i class="bi bi-lightbulb"></i></div><h4>Problem Solving</h4><p>I enjoy converting data into practical insights and clear business recommendations.</p></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="stats">
+<div class="container"><div class="row g-4">
+<div class="col-6 col-lg-3" data-aos="zoom-in"><div class="stat-box"><i class="bi bi-bar-chart"></i><h2>15+</h2><p>Analytics Concepts</p></div></div>
+<div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="100"><div class="stat-box"><i class="bi bi-code-slash"></i><h2>10+</h2><p>Projects</p></div></div>
+<div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="200"><div class="stat-box"><i class="bi bi-tools"></i><h2>8+</h2><p>Tools & Technologies</p></div></div>
+<div class="col-6 col-lg-3" data-aos="zoom-in" data-aos-delay="300"><div class="stat-box"><i class="bi bi-award"></i><h2>1+</h2><p>Professional Training</p></div></div>
+</div></div>
+</section>
+
+<section id="skills">
+<div class="container">
+<div class="text-center mb-5" data-aos="fade-up">
+<h2 class="section-title">My <span>Skills</span></h2>
+<p class="section-subtitle">Technologies and concepts I use to explore, analyze and visualize data.</p>
+</div>
+<div class="row g-4">
+<div class="col-lg-6" data-aos="fade-right">
+<div class="skill-box"><h4 class="mb-4">Data Analytics</h4>
+<div class="skill-item"><div class="skill-header"><span>Python</span><span>85%</span></div><div class="progress"><div class="progress-bar" style="width:85%"></div></div></div>
+<div class="skill-item"><div class="skill-header"><span>Pandas</span><span>90%</span></div><div class="progress"><div class="progress-bar" style="width:90%"></div></div></div>
+<div class="skill-item"><div class="skill-header"><span>NumPy</span><span>85%</span></div><div class="progress"><div class="progress-bar" style="width:85%"></div></div></div>
+<div class="skill-item"><div class="skill-header"><span>Data Visualization</span><span>88%</span></div><div class="progress"><div class="progress-bar" style="width:88%"></div></div></div>
+</div></div>
+<div class="col-lg-6" data-aos="fade-left">
+<div class="skill-box"><h4 class="mb-4">Data Science</h4>
+<div class="skill-item"><div class="skill-header"><span>Statistics</span><span>80%</span></div><div class="progress"><div class="progress-bar" style="width:80%"></div></div></div>
+<div class="skill-item"><div class="skill-header"><span>Machine Learning</span><span>75%</span></div><div class="progress"><div class="progress-bar" style="width:75%"></div></div></div>
+<div class="skill-item"><div class="skill-header"><span>SQL</span><span>85%</span></div><div class="progress"><div class="progress-bar" style="width:85%"></div></div></div>
+<div class="skill-item"><div class="skill-header"><span>Matplotlib</span><span>88%</span></div><div class="progress"><div class="progress-bar" style="width:88%"></div></div></div>
+</div></div>
+</div>
+</div>
+</section>
+
+<section id="services" class="bg-light">
+<div class="container">
+<div class="text-center mb-5" data-aos="fade-up"><h2 class="section-title">What I <span>Do</span></h2><p class="section-subtitle">My core areas of interest in analytics and data science.</p></div>
+<div class="row g-4">
+<div class="col-md-6 col-lg-4" data-aos="fade-up"><div class="service-card"><div class="service-icon"><i class="bi bi-database-check"></i></div><h4>Data Cleaning</h4><p>Cleaning, transforming and preparing raw datasets for accurate analysis and modeling.</p></div></div>
+<div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100"><div class="service-card"><div class="service-icon"><i class="bi bi-pie-chart-fill"></i></div><h4>Data Visualization</h4><p>Creating beautiful and informative charts, graphs and dashboards.</p></div></div>
+<div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200"><div class="service-card"><div class="service-icon"><i class="bi bi-search"></i></div><h4>Exploratory Analysis</h4><p>Exploring datasets to identify trends, relationships, outliers and hidden patterns.</p></div></div>
+<div class="col-md-6 col-lg-4" data-aos="fade-up"><div class="service-card"><div class="service-icon"><i class="bi bi-bar-chart-line-fill"></i></div><h4>Business Insights</h4><p>Converting analytical results into useful insights for better decision making.</p></div></div>
+<div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100"><div class="service-card"><div class="service-icon"><i class="bi bi-robot"></i></div><h4>Machine Learning</h4><p>Exploring prediction, classification and machine learning fundamentals.</p></div></div>
+<div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200"><div class="service-card"><div class="service-icon"><i class="bi bi-file-earmark-bar-graph"></i></div><h4>Reporting</h4><p>Preparing clear analytical reports and visual summaries.</p></div></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="container">
+<div class="text-center mb-5" data-aos="fade-up"><h2 class="section-title">Tools & <span>Technologies</span></h2></div>
+<div class="row g-3">
+<div class="col-6 col-md-3" data-aos="zoom-in"><div class="tool-card"><i class="bi bi-filetype-py"></i><h6>Python</h6></div></div>
+<div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="100"><div class="tool-card"><i class="bi bi-database"></i><h6>SQL</h6></div></div>
+<div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="200"><div class="tool-card"><i class="bi bi-table"></i><h6>Pandas</h6></div></div>
+<div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="300"><div class="tool-card"><i class="bi bi-graph-up"></i><h6>Matplotlib</h6></div></div>
+<div class="col-6 col-md-3" data-aos="zoom-in"><div class="tool-card"><i class="bi bi-grid-3x3-gap"></i><h6>NumPy</h6></div></div>
+<div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="100"><div class="tool-card"><i class="bi bi-pie-chart"></i><h6>Power BI</h6></div></div>
+<div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="200"><div class="tool-card"><i class="bi bi-file-earmark-spreadsheet"></i><h6>Excel</h6></div></div>
+<div class="col-6 col-md-3" data-aos="zoom-in" data-aos-delay="300"><div class="tool-card"><i class="bi bi-github"></i><h6>GitHub</h6></div></div>
+</div>
+</div>
+</section>
+
+<section id="projects" class="bg-light">
+<div class="container">
+<div class="text-center mb-5" data-aos="fade-up"><h2 class="section-title">Featured <span>Projects</span></h2><p class="section-subtitle">Practical projects demonstrating data analysis, visualization and data science skills.</p></div>
+<div class="row g-4">
+
+<div class="col-md-6 col-lg-4" data-aos="fade-up">
+<div class="project-card">
+<div class="project-image"><img src="https://t3.ftcdn.net/jpg/06/17/13/26/360_F_617132669_YptvM7fIuczaUbYYpMe3VTLimwZwzlWf.jpg" alt="Sales Data Analysis"><div class="project-overlay">Sales Data Analysis</div></div>
+<div class="project-content"><h4>Sales Data Analysis</h4><p>Analyzed sales data to identify revenue trends, top products and growth opportunities.</p><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span></div>
+</div></div>
+
+<div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+<div class="project-card">
+<div class="project-image"><img src="https://t3.ftcdn.net/jpg/06/17/13/26/360_F_617132669_YptvM7fIuczaUbYYpMe3VTLimwZwzlWf.jpg" alt="Business Dashboard"><div class="project-overlay">Business Dashboard</div></div>
+<div class="project-content"><h4>Business Dashboard</h4><p>Designed an interactive dashboard to monitor KPIs, sales performance and business metrics.</p><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">Dashboard</span></div>
+</div></div>
+
+<div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+<div class="project-card">
+<div class="project-image"><img src="https://t3.ftcdn.net/jpg/06/17/13/26/360_F_617132669_YptvM7fIuczaUbYYpMe3VTLimwZwzlWf.jpg" alt="Predictive Analysis"><div class="project-overlay">Predictive Analysis</div></div>
+<div class="project-content"><h4>Predictive Analysis</h4><p>Explored machine learning techniques for predictive analytics and data modeling.</p><span class="tag">Python</span><span class="tag">ML</span><span class="tag">Statistics</span></div>
+</div></div>
+
+<div class="col-md-6 col-lg-4" data-aos="fade-up">
+<div class="project-card">
+<div class="project-image"><img src="https://t3.ftcdn.net/jpg/06/17/13/26/360_F_617132669_YptvM7fIuczaUbYYpMe3VTLimwZwzlWf.jpg" alt="Customer Analysis"><div class="project-overlay">Customer Analysis</div></div>
+<div class="project-content"><h4>Customer Analysis</h4><p>Explored customer datasets to understand behavior, segmentation and purchasing patterns.</p><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">EDA</span></div>
+</div></div>
+
+<div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="100">
+<div class="project-card">
+<div class="project-image"><img src="https://t3.ftcdn.net/jpg/06/17/13/26/360_F_617132669_YptvM7fIuczaUbYYpMe3VTLimwZwzlWf.jpg" alt="Employee Analytics"><div class="project-overlay">Employee Analytics</div></div>
+<div class="project-content"><h4>Employee Analytics</h4><p>Analyzed employee information to discover salary trends and workforce insights.</p><span class="tag">Excel</span><span class="tag">SQL</span><span class="tag">Python</span></div>
+</div></div>
+
+<div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="200">
+<div class="project-card">
+<div class="project-image"><img src="https://t3.ftcdn.net/jpg/06/17/13/26/360_F_617132669_YptvM7fIuczaUbYYpMe3VTLimwZwzlWf.jpg" alt="Data Cleaning Project"><div class="project-overlay">Data Cleaning</div></div>
+<div class="project-content"><h4>Data Cleaning Project</h4><p>Prepared raw datasets by handling missing values, duplicates and inconsistent data.</p><span class="tag">Python</span><span class="tag">NumPy</span><span class="tag">Pandas</span></div>
+</div></div>
+
+</div>
+</div>
+</section>
+
+<section id="training">
+<div class="container">
+<div class="text-center mb-5" data-aos="fade-up"><h2 class="section-title">Education & <span>Training</span></h2><p class="section-subtitle">My learning journey towards becoming a data professional.</p></div>
+<div class="timeline">
+<div class="timeline-item" data-aos="fade-right"><div class="timeline-content"><h5>Data Analytics & Data Science Training</h5><h6>TOPS Technologies, Rajkot</h6><p>Practical training covering Python, NumPy, Pandas, visualization, statistics, SQL, EDA and fundamentals of data science.</p></div><div class="timeline-dot"></div></div>
+<div class="timeline-item" data-aos="fade-left"><div class="timeline-content"><h5>Python Programming</h5><h6>Programming & Data Analysis</h6><p>Learning Python programming concepts and applying them to real-world data analysis problems.</p></div><div class="timeline-dot"></div></div>
+<div class="timeline-item" data-aos="fade-right"><div class="timeline-content"><h5>Data Visualization</h5><h6>Charts & Dashboards</h6><p>Building visual reports and dashboards to communicate analytical findings effectively.</p></div><div class="timeline-dot"></div></div>
+<div class="timeline-item" data-aos="fade-left"><div class="timeline-content"><h5>Data Science</h5><h6>Machine Learning Fundamentals</h6><p>Exploring statistics, machine learning, predictive analytics and data-driven problem solving.</p></div><div class="timeline-dot"></div></div>
+</div>
+</div>
+</section>
+
+<section id="contact">
+<div class="container">
+<div class="contact-box" data-aos="zoom-in">
+<div class="row align-items-center">
+<div class="col-lg-6">
+<h2>Let's Work With Data!</h2>
+<p class="mt-3">Interested in data analytics, data science or collaborative projects? Let's connect and create something meaningful with data.</p>
+<div class="mt-4">
+<div class="contact-item"><i class="bi bi-person"></i><div><strong>Vekariya Meghani</strong><br>Data Analytics & Data Science</div></div>
+<div class="contact-item"><i class="bi bi-geo-alt"></i><div>Rajkot, Gujarat, India</div></div>
+<div class="contact-item"><i class="bi bi-mortarboard"></i><div>Trained at TOPS Technologies</div></div>
+</div>
+</div>
+<div class="col-lg-6 mt-4 mt-lg-0">
+<div class="contact-form">
+<h4 class="mb-4">Send a Message</h4>
+<form id="contactForm">
+<div class="mb-3"><input type="text" class="form-control" placeholder="Your Name" required></div>
+<div class="mb-3"><input type="email" class="form-control" placeholder="Your Email" required></div>
+<div class="mb-3"><input type="text" class="form-control" placeholder="Subject"></div>
+<div class="mb-3"><textarea class="form-control" rows="4" placeholder="Your Message"></textarea></div>
+<button type="submit" class="btn btn-main w-100">Send Message <i class="bi bi-send"></i></button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="row g-4">
+<div class="col-lg-5">
+<div class="footer-logo">Vekariya <span class="brand-accent">Meghani</span></div>
+<p class="mt-3 text-white-50">Data Analytics & Data Science enthusiast passionate about discovering insights from data.</p>
+<div class="social-icons mt-4">
+<a href="#"><i class="bi bi-linkedin"></i></a><a href="#"><i class="bi bi-github"></i></a><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-facebook"></i></a>
+</div>
+</div>
+<div class="col-6 col-lg-2"><h6>Quick Links</h6><ul class="list-unstyled mt-3"><li class="mb-2"><a href="#home" class="text-white-50 text-decoration-none">Home</a></li><li class="mb-2"><a href="#about" class="text-white-50 text-decoration-none">About</a></li><li class="mb-2"><a href="#skills" class="text-white-50 text-decoration-none">Skills</a></li><li class="mb-2"><a href="#projects" class="text-white-50 text-decoration-none">Projects</a></li></ul></div>
+<div class="col-6 col-lg-2"><h6>Expertise</h6><ul class="list-unstyled mt-3"><li class="mb-2 text-white-50">Python</li><li class="mb-2 text-white-50">Data Analytics</li><li class="mb-2 text-white-50">Data Science</li><li class="mb-2 text-white-50">Machine Learning</li></ul></div>
+<div class="col-lg-3"><h6>Training</h6><p class="text-white-50 mt-3">TOPS Technologies<br>Rajkot, Gujarat</p><p class="text-white-50">Data Analytics & Data Science</p></div>
+</div>
+<div class="footer-bottom"><p class="mb-0">© 2026 Vekariya Meghani. All Rights Reserved.</p></div>
+</div>
+</footer>
+
+<a href="#home" class="back-top"><i class="bi bi-arrow-up"></i></a>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+AOS.init({duration:1000,once:true,offset:100,easing:'ease-in-out'});
+
+document.querySelectorAll('.navbar-nav .nav-link').forEach(link=>{
+    link.addEventListener('click',()=>{
+        const navbar=document.querySelector('.navbar-collapse');
+        if(navbar.classList.contains('show')){
+            bootstrap.Collapse.getOrCreateInstance(navbar).hide();
+        }
+    });
+});
+
+document.getElementById('contactForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    alert('Thank you for contacting Vekariya Meghani!');
+    this.reset();
+});
+</script>
+</body>
+</html>
